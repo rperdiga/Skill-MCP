@@ -1,0 +1,6 @@
+@echo off
+echo Stopping any existing Skill MCP instance...
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":9000.*LISTENING"') do taskkill /F /PID %%a >nul 2>&1
+echo Starting Skill MCP Server on http://localhost:9000/mcp ...
+cd /d "%~dp0"
+start /B node build/index.js --port=9000 --transport=stream
